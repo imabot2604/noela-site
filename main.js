@@ -86,42 +86,11 @@
     menu.classList.toggle('is-open', open); document.body.classList.toggle('menu-open', open);
   });
 
-  /* ---------- hero parallax + cocoa dust ---------- */
+  /* ---------- hero parallax ---------- */
   if (!reduce) {
     gsap.to('.hero__video', { yPercent: 12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero__content', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
-  (() => {
-    const cv = $('#dust'), hero = $('#hero');
-    if (!cv || reduce) return;
-    const ctx = cv.getContext('2d');
-    const cols = ['#C9A45C', '#E8C878', '#6b4433', '#E9A994', '#3B2A24'];
-    let W, H, dpr, parts = [], running = true;
-    const size = () => { dpr = Math.min(devicePixelRatio, 2); W = cv.width = hero.clientWidth * dpr; H = cv.height = hero.clientHeight * dpr; };
-    size(); addEventListener('resize', size);
-    const spawn = (x, y, n, vx = 0, vy = 0) => {
-      for (let i = 0; i < n && parts.length < 260; i++) parts.push({
-        x, y, vx: vx * .15 + (Math.random() - .5) * 1.4 * dpr, vy: vy * .15 + (Math.random() - .7) * 1.2 * dpr,
-        r: (Math.random() * 2.4 + .6) * dpr, a: 1, c: cols[(Math.random() * cols.length) | 0], rot: Math.random() * 6, flake: Math.random() < .35
-      });
-    };
-    ScrollTrigger.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: s => { running = s.isActive; if (running) loop(); } });
-    function loop() {
-      if (!running) return;
-      ctx.clearRect(0, 0, W, H);
-      if (Math.random() < .35) spawn(Math.random() * W, -10, 1);
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        p.vy += .035 * dpr; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += .05; p.a -= .004;
-        if (p.a <= 0 || p.y > H + 20) { parts.splice(i, 1); continue; }
-        ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
-        if (p.flake) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillRect(-p.r * 1.6, -p.r * .6, p.r * 3.2, p.r * 1.2); ctx.restore(); }
-        else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
-      }
-      requestAnimationFrame(loop);
-    }
-    loop();
-  })();
 
   /* ---------- section reveals ---------- */
   gsap.from('.intro__text > *', { y: 30, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.intro', start: 'top 75%' } });
