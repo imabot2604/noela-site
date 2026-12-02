@@ -451,3 +451,9 @@ mark{background:linear-gradient(transparent 60%,rgba(233,169,148,.55) 60%);color
 .foot a:hover{color:#fff}
 .foot__copy{margin-top:40px;font-size:.72rem;color:rgba(237,230,216,.5)}
 @media (max-width:800px){.foot__grid{grid-template-columns:1fr}.foot__nav{flex-direction:column;gap:12px}}
+
+.pstory{display:grid;grid-template-columns:minmax(220px,.8fr) 1.4fr;column-gap:clamp(30px,6vw,100px);align-items:start}
+.pstory__img{grid-row:span 2;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.pstory__body{margin-left:0}
+.about__img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:clamp(50px,8vh,90px)}
+@media (max-width:800px){.pstory{grid-template-columns:1fr}.pstory__img{grid-row:auto;margin-bottom:40px;max-width:420px}}
