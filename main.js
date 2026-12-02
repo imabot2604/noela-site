@@ -178,60 +178,6 @@
     }));
   })();
 
-  /* ---------- build a box ---------- */
-  (() => {
-    const tray = $('#tray'), gift = $('#gift'), seal = $('#boxSeal');
-    const slots = Array(9).fill(null);
-    let piece = 'almond', ribbon = '#384936', sealed = false;
-    const ribbonNames = { '#384936': 'Green', '#523727': 'Chocolate', '#ede6d8': 'Sand' };
-    tray.innerHTML = slots.map((_, i) => `<button class="slot" data-i="${i}" aria-label="Slot ${i + 1}"></button>`).join('');
-    const els = $$('.slot', tray);
-    const refresh = () => {
-      const a = slots.filter(s => s === 'almond').length, p = slots.filter(s => s === 'pistachio').length;
-      $('#cA').textContent = a; $('#cP').textContent = p; $('#cE').textContent = 9 - a - p;
-      seal.disabled = a + p < 9;
-      seal.querySelector('span').textContent = sealed ? 'Send this box →' : 'Seal the box';
-    };
-    const put = (i, type) => {
-      slots[i] = type; const el = els[i];
-      el.innerHTML = type ? `<i class="tok tok--${type}"></i>` : '';
-      el.classList.toggle('filled', !!type);
-      if (type && !reduce) gsap.from(el.firstChild, { y: -70, scale: .6, opacity: 0, duration: .7, ease: 'bounce.out' });
-    };
-    const unseal = () => { if (!sealed) return; sealed = false; gift.classList.remove('is-sealed'); refresh(); };
-    els.forEach((el, i) => el.addEventListener('click', () => { unseal(); put(i, slots[i] === piece ? null : piece); refresh(); }));
-    $$('.piece').forEach(b => b.addEventListener('click', () => { piece = b.dataset.p; $$('.piece').forEach(x => x.classList.toggle('is-on', x === b)); }));
-    $$('.rib').forEach(b => b.addEventListener('click', () => {
-      ribbon = b.dataset.r; gift.style.setProperty('--ribbon', ribbon); $$('.rib').forEach(x => x.classList.toggle('is-on', x === b));
-    }));
-    $('#boxAuto').addEventListener('click', () => {
-      unseal();
-      slots.forEach((s, i) => { if (!s) setTimeout(() => { put(i, Math.random() < .5 ? 'almond' : 'pistachio'); refresh(); }, i * 70); });
-    });
-    $('#boxClear').addEventListener('click', () => { unseal(); slots.forEach((_, i) => put(i, null)); refresh(); });
-    const note = $('#note'), noteText = $('#noteText');
-    note.addEventListener('input', () => noteText.textContent = note.value.trim() || 'For the one who knows the difference…');
-    $('#lid').addEventListener('click', unseal);
-    seal.addEventListener('click', () => {
-      if (!sealed) {
-        sealed = true; gift.classList.add('is-sealed'); refresh();
-        gsap.fromTo('#notecard', { rotate: -3 }, { rotate: 4, duration: .25, yoyo: true, repeat: 1, delay: .9 });
-        say('Sealed with a ' + ribbonNames[ribbon].toLowerCase() + ' ribbon. Tap send when ready.');
-        return;
-      }
-      const qty = Math.max(1, parseInt($('#qty').value, 10) || 1);
-      const a = slots.filter(s => s === 'almond').length;
-      const body = [
-        'Hello Noéla,', '', 'I would like to order the following gift box:', '',
-        `• Noéla Almond × ${a}`, `• Noéla Pistachio × ${9 - a}`,
-        `• Ribbon: ${ribbonNames[ribbon]}`, `• Number of boxes: ${qty}`,
-        `• Gift note: ${note.value.trim() || '(none)'}`, '', 'Thank you!'
-      ].join('\n');
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Gift box enquiry: ' + qty + ' box' + (qty > 1 ? 'es' : ''))}&body=${encodeURIComponent(body)}`;
-    });
-    refresh();
-  })();
-
   /* ---------- reveal helpers ---------- */
   $$('.h2').forEach(h => {
     if (h.closest('.dip')) return;
