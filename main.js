@@ -93,11 +93,6 @@
   }
 
   /* ---------- section reveals ---------- */
-  gsap.from('.intro__text > *', { y: 30, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.intro', start: 'top 75%' } });
-  gsap.from('.pstory__body p', { y: 30, opacity: 0, stagger: .18, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.pstory', start: 'top 70%' } });
-  gsap.from('.about__p', { y: 40, opacity: 0, stagger: .15, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.about__cols', start: 'top 85%' } });
-  gsap.from('.gifting__lines p', { y: 24, opacity: 0, stagger: .2, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.gifting__lines', start: 'top 85%' } });
-  gsap.from('.dip__close', { y: 30, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.dip__close', start: 'top 90%' } });
 
   /* ---------- the dip ---------- */
   (() => {
@@ -138,7 +133,6 @@
   (() => {
     const sec = $('#products');
     $$('.pcard').forEach(c => c.addEventListener('pointerenter', () => sec.dataset.flavour = c.dataset.f));
-    gsap.from('.pcard', { y: 60, opacity: 0, stagger: .15, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.range', start: 'top 80%' } });
     const names = { almond: 'Noéla Almond', pistachio: 'Noéla Pistachio' };
     $$('.js-add').forEach(b => b.addEventListener('click', () => {
       say(names[b.dataset.f] + ' noted. Opening your email to place the order…');
@@ -150,7 +144,6 @@
   /* ---------- reveal helpers ---------- */
   $$('.h2').forEach(h => {
     if (h.closest('.dip')) return;
-    gsap.from(h, { y: 50, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
   });
   /* ---------- notify → email ---------- */
   $('#form').addEventListener('submit', e => {
@@ -164,7 +157,6 @@
   /* ---------- footer wordmark ---------- */
   (() => {
     const foot = $('.foot'), letters = $$('#footWord span');
-    gsap.from(letters, { yPercent: 100, opacity: 0, stagger: .07, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: foot, start: 'top 75%' } });
     if (!fine || reduce) return;
     const tos = letters.map(l => gsap.quickTo(l, 'y', { duration: .6, ease: 'power3' }));
     foot.addEventListener('pointermove', e => letters.forEach((l, i) => {
