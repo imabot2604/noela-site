@@ -97,7 +97,7 @@
   /* ---------- the dip ---------- */
   (() => {
     const steps = $$('.dip__steps li'), cap = $('#dipCaption'), bar = $('#dipBar');
-    const caps = ['Selected', 'Filled', 'Enrobed', 'Packed'];
+    const caps = ['Source', 'Fill', 'Enrobe', 'Set'];
     const level = $('#chocLevel'), nut = $('#nut');
     const s = window.__dipState = { nutY: -260, nutO: 0, choc: 600, drizzle: 1600, gold: 0 };
     const render = () => {

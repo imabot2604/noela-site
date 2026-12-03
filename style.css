@@ -105,7 +105,7 @@ body.menu-open .nav__burger span:last-child{transform:translateY(-4px) rotate(-4
 .dip__steps b{font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--terra)}
 .dip__steps h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.1}
 .dip__steps p{font-size:.9rem;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .6s var(--ease),margin .6s var(--ease)}
-.dip__steps li.is-active p{max-height:80px;margin-top:6px}
+.dip__steps li.is-active p{max-height:160px;margin-top:6px}
 .dip__progress{height:1px;background:var(--sand);margin-top:24px;max-width:470px}
 .dip__progress i{display:block;height:100%;width:100%;background:var(--terra);transform-origin:left;transform:scaleX(0)}
 .dip__stage{position:relative;height:100%;display:grid;place-items:center}
